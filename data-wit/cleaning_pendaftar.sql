@@ -102,11 +102,8 @@ ORDER BY nomor_whatsapp, nama_lengkap;
 BEGIN;
 UPDATE "WITGen8".witgen8_clean
 SET nomor_whatsapp = CASE 
-    -- 1. Jika diawali 0, buang angka 0 di depan lalu tambah 62
     WHEN nomor_whatsapp LIKE '0%' THEN '62' || SUBSTRING(nomor_whatsapp FROM 2)
-    -- 2. Jika diawali 8, langsung tambahkan 62 di depannya
     WHEN nomor_whatsapp LIKE '8%' THEN '62' || nomor_whatsapp
-    -- 3. Jika sudah 62 atau format lain, biarkan tetap sama
     ELSE nomor_whatsapp 
 END
 WHERE nomor_whatsapp IS NOT NULL 
